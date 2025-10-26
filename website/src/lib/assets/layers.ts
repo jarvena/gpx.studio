@@ -359,6 +359,28 @@ export const basemaps: { [key: string]: string | StyleSpecification } = {
             },
         ],
     },
+    finlandOrienteering: {
+        version: 8,
+        sources: {
+            finlandOrienteering: {
+                type: 'raster',
+                tiles: [
+                    'https://wmts.mapant.fi/wmts_EPSG3857.php?z={z}&y={y}&x={x}',
+                ],
+                tileSize: 256,
+                maxzoom: 19,
+                attribution:
+                    '&copy; <a href="https://www.mapant.fi/" target="_blank">MapAnt</a>, <a href="https://www.maanmittauslaitos.fi/" target="_blank">Maanmittauslaitos</a>',
+            },
+        },
+        layers: [
+            {
+                id: 'finlandOrienteering',
+                type: 'raster',
+                source: 'finlandOrienteering',
+            },
+        ],
+    },
     bgMountains: {
         version: 8,
         sources: {
@@ -813,6 +835,7 @@ export const basemapTree: LayerTreeType = {
             },
             finland: {
                 finlandTopo: true,
+                finlandOrienteering: true,
             },
             france: {
                 ignFrPlan: true,
